@@ -1,0 +1,225 @@
+/* Сетка товаров */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 20px;
+}
+
+/* Карточка товара */
+.product-card {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 7px 14px rgba(0, 0, 0, 0.1), 0 3px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Изображение */
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Контент карточки */
+.product-card h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #333;
+    margin: 15px 15px 10px;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Цена */
+.product-card .price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #414141;
+    margin: 0 15px 15px;
+    flex-grow: 1;
+}
+
+/* Кнопка */
+.product-card .btn-primary {
+    display: block;
+    margin: 0 15px 15px;
+    padding: 10px 20px;
+    background: linear-gradient(145deg, #1a1a1a, #2c2c2c 100%);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.product-card .btn-primary:hover {
+    background: linear-gradient(#2c2c2c, #3a3a3a 100%);
+    transform: translateY(-2px);
+    color: white;
+}
+
+.product-card .btn-primary:active {
+    transform: translateY(0);
+}
+
+
+
+/* =========================
+   PAGE (БЕЗ БЕЛОГО ФОНА)
+========================= */
+.category-page {
+    min-height: 100vh;
+    padding: 30px 15px;
+    background: transparent; /* убрали фон */
+}
+
+/* центрирование */
+.category-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* =========================
+   WHITE CONTENT BLOCK
+========================= */
+.category-card {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 25px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+
+
+
+/* =========================
+   BREADCRUMB (CLEAN UI)
+========================= */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 0.9rem;
+    color: #777;
+
+    margin-bottom: 18px;
+}
+
+.breadcrumb a {
+    color: #222;
+    text-decoration: none;
+    font-weight: 500;
+
+    transition: 0.2s ease;
+}
+
+.breadcrumb a:hover {
+    color: #000;
+}
+
+/* разделитель */
+.breadcrumb span {
+    color: #aaa;
+}
+
+/* =========================
+   RESPONSIVE LAYOUT
+========================= */
+
+/* планшеты */
+@media (max-width: 1024px) {
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+        padding: 15px;
+    }
+
+    .category-card {
+        padding: 20px;
+    }
+}
+
+/* большие телефоны */
+@media (max-width: 768px) {
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 15px;
+        padding: 10px;
+    }
+
+    .category-card {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    .product-card img {
+        height: 180px;
+    }
+
+    .product-card h3 {
+        font-size: 1.05rem;
+    }
+
+    .product-card .price {
+        font-size: 1.15rem;
+    }
+}
+
+/* маленькие телефоны */
+@media (max-width: 480px) {
+    .category-page {
+        padding: 15px 10px;
+    }
+
+    .category-card {
+        padding: 14px;
+        border-radius: 16px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        padding: 5px;
+    }
+
+    .product-card img {
+        height: 150px;
+    }
+
+    .product-card h3 {
+        font-size: 0.95rem;
+        margin: 10px 10px 8px;
+    }
+
+    .product-card .price {
+        font-size: 1rem;
+        margin: 0 10px 10px;
+    }
+
+    .product-card .btn-primary {
+        margin: 0 10px 12px;
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+}
+

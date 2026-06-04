@@ -1,0 +1,463 @@
+/* Общие стили */
+.container {
+    max-width: 1400px;
+    padding: 0 15px;
+    margin: 0 auto;
+}
+
+.details-container {
+    padding-right: 15px;
+}
+
+.image-container {
+    padding-left: 15px;
+}
+
+.main-image-box {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.img-fluid.main-photo {
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.listing-header {
+    margin-bottom: 20px;
+}
+
+.product-title {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-family: 'Arial', sans-serif;
+    text-transform: uppercase;
+}
+
+.price-info {
+    margin-bottom: 20px;
+}
+
+.price {
+    font-size: 1.75rem;
+    color: #333;
+    margin: 0;
+    font-weight: 600;
+}
+
+.description {
+    max-height: 200px;
+    color: #666;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    font-family: 'Arial', sans-serif;
+}
+
+.gallery-strip {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+}
+
+.gallery-strip {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.thumb-wrapper {
+    flex: 1 1 0;
+    max-width: 100%;
+}
+
+.thumb-photo {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.thumb-photo:hover {
+    opacity: 0.7;
+}
+
+.no-images {
+    color: #666;
+    font-size: 1rem;
+    font-style: italic;
+    text-align: center;
+    width: 100%;
+    margin: 10px 0;
+}
+
+.actions {
+    width: 100%;
+    display: flex;
+    gap: 15px;
+    justify-content: flex-start;
+    margin-top: 20px;
+}
+
+.btn-primary, .btn-dark {
+    background-color: #000000;
+    border-color: #000000;
+    padding: 12px 40px;
+    font-size: 1rem;
+    border-radius: 25px;
+    color: #fff;
+    font-weight: 600;
+    flex: 1;
+    min-width: 180px;
+    max-width: 250px;
+    text-align: center;
+    transition: background-color 0.3s, border-color 0.3s, transform 0.2s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:hover {
+    background-color: #000000d9;
+    border-color: #000000dd;
+    transform: translateY(-2px);
+}
+
+.btn-dark:hover {
+    background-color: #333;
+    border-color: #333;
+    transform: translateY(-2px);
+}
+
+.btn-primary:active, .btn-dark:active {
+    background-color: #000000;
+    border-color: #000000;
+    transform: translateY(0);
+}
+
+.btn-dark:active {
+    background-color: #000000;
+    border-color: #000000;
+    transform: translateY(0);
+}
+
+.btn-primary:focus, .btn-dark:focus {
+    box-shadow: none;
+}
+
+/* Усиливаем специфичность для кнопки в форме */
+.cart-form .btn-primary {
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.cart-form .btn-primary:active {
+    background-color: #000000;
+    border-color: #000000;
+    color: #fff;
+    transform: translateY(0);
+}
+
+.cart-form .btn-primary:focus, .cart-form .btn-primary:active {
+    box-shadow: none;
+    outline: none;
+}
+
+/* Стили для характеристик */
+.characteristics-section {
+    margin-top: 40px;
+}
+
+.characteristics-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+    transition: all 0.3s ease;
+}
+
+.characteristics-title:active {
+    color: #333;
+    background-color: transparent;
+}
+
+.characteristic-group {
+    margin-bottom: 30px;
+}
+
+.group-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 5px;
+}
+
+.characteristic-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.characteristic-table tr {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.characteristic-table td {
+    padding: 10px 0;
+    font-size: 0.95rem;
+}
+
+.characteristic-name {
+    color: #666;
+    width: 40%;
+    font-weight: 500;
+}
+
+.characteristic-value {
+    color: #333;
+    font-weight: 400;
+}
+
+.no-characteristics {
+    color: #666;
+    font-size: 1rem;
+    font-style: italic;
+    text-align: center;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+/* Общие стили для интерактивных элементов */
+.characteristics-title, .btn-primary, .btn-dark {
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+
+.toggle-icon {
+    font-size: 0.8em;
+    transition: transform 0.3s ease;
+}
+
+.toggle-icon.open {
+    transform: rotate(180deg);
+}
+
+.characteristics-content {
+    transition: all 0.3s ease;
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    font-size: 28px;
+    width: 45px;
+    height: 45px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 10;
+}
+
+.prev-btn {
+    left: 10px;
+}
+
+.next-btn {
+    right: 10px;
+}
+
+.thumb-photo {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.thumb-photo:hover {
+    opacity: 0.7;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1200px) {
+    .product-layout {
+        gap: 35px;
+    }
+
+    .container {
+        padding: 30px 18px;
+    }
+
+    .product-title {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .product-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .image-container {
+        order: -1;
+    }
+
+    .main-image-box {
+        aspect-ratio: 16 / 9;
+        border-radius: 22px;
+    }
+
+    .product-title {
+        font-size: 2rem;
+    }
+
+    .actions {
+        flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-dark {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px 15px;
+    }
+
+    .product-title {
+        font-size: 1.7rem;
+    }
+
+    .price {
+        font-size: 1.4rem;
+    }
+
+    .description {
+        max-height: 160px;
+        font-size: 0.95rem;
+    }
+
+    .thumb-wrapper {
+        flex: 0 0 80px;
+    }
+
+    .thumb-photo {
+        height: 80px;
+    }
+
+    .slider-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        padding: 15px 12px;
+    }
+
+    .product-title {
+        font-size: 1.5rem;
+        text-transform: none;
+    }
+
+    .price {
+        font-size: 1.2rem;
+    }
+
+    .main-image-box {
+        border-radius: 18px;
+    }
+
+    .thumb-wrapper {
+        flex: 0 0 70px;
+    }
+
+    .thumb-photo {
+        height: 70px;
+        border-radius: 12px;
+    }
+
+    .gallery-strip {
+        gap: 8px;
+    }
+
+    .slider-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .characteristics-title {
+        font-size: 1.3rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .characteristic-name {
+        width: 50%;
+        font-size: 0.9rem;
+    }
+
+    .characteristic-value {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .product-title {
+        font-size: 1.3rem;
+    }
+
+    .price {
+        font-size: 1.1rem;
+    }
+
+    .thumb-wrapper {
+        flex: 0 0 60px;
+    }
+
+    .thumb-photo {
+        height: 60px;
+    }
+
+    .btn-primary,
+    .btn-dark {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}
+

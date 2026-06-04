@@ -1,0 +1,305 @@
+
+    /* Общие стили */
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f4f4f9;
+        margin: 0;
+        padding: 0;
+    }
+
+    .cart-container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .cart-title {
+        text-align: center;
+        font-size: 2.5rem;
+        color: #333;
+        margin-bottom: 40px;
+        opacity: 0;
+        transform: translateY(-20px);
+        animation: fadeInDown 0.8s forwards;
+    }
+
+    /* Пустая корзина */
+    .empty-cart {
+        text-align: center;
+        background: #fff;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        animation: fadeIn 0.8s forwards;
+    }
+
+    .empty-cart i {
+        font-size: 4rem;
+        color: #888;
+        margin-bottom: 20px;
+        display: block;
+    }
+
+    .empty-cart p {
+        font-size: 1.5rem;
+        color: #666;
+        margin-bottom: 20px;
+    }
+
+    /* Таблица корзины */
+    .cart-table-container {
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        animation: fadeIn 0.8s forwards;
+    }
+
+    .cart-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .cart-table thead {
+        background: linear-gradient(90deg, #444, #666);
+        color: #fff;
+    }
+
+    .cart-table th {
+        padding: 15px;
+        font-size: 1.1rem;
+        text-align: center;
+    }
+
+    .cart-table td {
+        padding: 15px;
+        font-size: 1rem;
+        text-align: center;
+        border-top: 1px solid #eee;
+    }
+
+    .cart-item {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .cart-item:hover {
+        background-color: #f8f9fa;
+    }
+
+    /* Кнопки */
+    .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .btn-primary {
+        background: #000000;
+        color: #fff;
+        border: none;
+    }
+
+    .btn-primary:hover {
+        background: #4e4e4e;
+        transform: translateY(-3px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-danger {
+        background: #2e2e2e;
+        color: #fff;
+        border: none;
+    }
+
+    .btn-danger:hover {
+        background: #a1a1a1;
+        transform: scale(1.1);
+    }
+
+    .btn-success {
+        background: #444444;
+        color: #fff;
+        border: none;
+        padding: 12px 30px;
+        font-size: 1.1rem;
+    }
+
+    .btn-success:hover {
+        background: #777777;
+        transform: translateY(-3px);
+        box-shadow: 0 4px 12px rgba(161, 161, 161, 0.3);
+    }
+
+    /* Подвал корзины */
+    .cart-footer {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    /* Анимации */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+/* =========================
+   RESPONSIVE (CART)
+========================= */
+
+@media (max-width: 992px) {
+    .cart-container {
+        max-width: 100%;
+        margin: 30px auto;
+        padding: 18px;
+    }
+
+    .cart-title {
+        font-size: 2.2rem;
+        margin-bottom: 30px;
+    }
+
+    .cart-table th,
+    .cart-table td {
+        padding: 12px;
+        font-size: 0.95rem;
+    }
+
+    .btn-success {
+        font-size: 1rem;
+        padding: 10px 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .cart-title {
+        font-size: 1.9rem;
+    }
+
+    /* превращаем таблицу в карточки */
+    .cart-table,
+    .cart-table thead,
+    .cart-table tbody,
+    .cart-table th,
+    .cart-table td,
+    .cart-table tr {
+        display: block;
+        width: 100%;
+    }
+
+    .cart-table thead {
+        display: none;
+    }
+
+    .cart-table tr {
+        background: #fff;
+        margin-bottom: 15px;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        overflow: hidden;
+    }
+
+    .cart-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: right;
+        padding: 12px 15px;
+        border-top: 1px solid #eee;
+    }
+
+    .cart-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #555;
+        text-align: left;
+    }
+
+    .cart-item {
+        transform: none;
+        opacity: 1;
+    }
+
+    .empty-cart {
+        padding: 30px 20px;
+    }
+
+    .empty-cart i {
+        font-size: 3rem;
+    }
+
+    .empty-cart p {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .cart-container {
+        padding: 12px;
+        margin: 20px auto;
+    }
+
+    .cart-title {
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .btn-success {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .cart-footer {
+        margin-top: 20px;
+    }
+
+    .empty-cart {
+        padding: 25px 15px;
+    }
+
+    .empty-cart p {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .cart-title {
+        font-size: 1.4rem;
+    }
+
+    .cart-table td {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .cart-table td::before {
+        font-size: 0.85rem;
+    }
+}
+    

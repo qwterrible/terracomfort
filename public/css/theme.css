@@ -1,0 +1,363 @@
+/* CSS переменные для темной/светлой темы */
+:root[data-theme="light"] {
+    --bg-primary: #e0e1dd;
+    --bg-secondary: #ffffff;
+    --text-primary: #000000;
+    --text-secondary: #333333;
+    --border-color: #dddddd;
+    --card-bg: #ffffff;
+    --navbar-bg: #e0e1dd;
+    --footer-bg: #000000;
+    --footer-text: #ffffff;
+    --sidebar-bg: #1a1a1a;
+    --sidebar-text: #e0e0e0;
+    --input-bg: #ffffff;
+    --input-border: #ced4da;
+}
+
+:root[data-theme="dark"] {
+    --bg-primary: #121212;
+    --bg-secondary: #1e1e1e;
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --border-color: #333333;
+    --card-bg: #1e1e1e;
+    --navbar-bg: #1a1a1a;
+    --footer-bg: #0a0a0a;
+    --footer-text: #cccccc;
+    --sidebar-bg: #2a2a2a;
+    --sidebar-text: #ffffff;
+    --input-bg: #2a2a2a;
+    --input-border: #444444;
+}
+
+:root[data-theme="dark"] {
+    --bg-primary: #121212;
+    --bg-secondary: #1e1e1e;
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --border-color: #333333;
+    --card-bg: #1e1e1e;
+    --navbar-bg: #1a1a1a;
+    --footer-bg: #0a0a0a;
+    --footer-text: #cccccc;
+    --sidebar-bg: #2a2a2a;
+    --sidebar-text: #ffffff;
+    --input-bg: #2a2a2a;
+    --input-border: #444444;
+}
+
+/* Дополнительно - принудительно делаем текст белым */
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .container,
+:root[data-theme="dark"] .content-wrapper,
+:root[data-theme="dark"] .modern-minimalist,
+:root[data-theme="dark"] .intro-section,
+:root[data-theme="dark"] .collection-grid-section,
+:root[data-theme="dark"] .text-box,
+:root[data-theme="dark"] .stats,
+:root[data-theme="dark"] .hero-box,
+:root[data-theme="dark"] h1,
+:root[data-theme="dark"] h2,
+:root[data-theme="dark"] h3,
+:root[data-theme="dark"] p,
+:root[data-theme="dark"] span,
+:root[data-theme="dark"] div:not(.hero):not(.hero-box *) {
+    color: var(--text-primary);
+}
+
+/* Но оставляем белым текст на темном фоне hero */
+:root[data-theme="dark"] .hero-content h1,
+:root[data-theme="dark"] .hero-box p {
+    color: white !important;
+}
+
+/* Основной фон страницы */
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Контейнеры */
+.container, .content-wrapper, .cart-container, .order-container {
+    background-color: var(--bg-primary);
+}
+
+.exploer-container {
+    background-color: #000;
+}
+/* Навигация */
+.navbar {
+    background-color: var(--bg-primary) !important;
+}
+
+.navbar-brand, .nav-link {
+    color: var(--text-primary) !important;
+}
+
+.navbar-nav {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Карточки товаров */
+.product-card, .cart-table-container, .order-items, .card {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.product-name, .product-price, .item-name, .item-price {
+    color: var(--text-primary);
+}
+
+/* Категории в каталоге */
+.category-sidebar {
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+}
+
+.category-link, .subcategory-link {
+    color: var(--sidebar-text);
+}
+
+.category-link:hover, .subcategory-link:hover {
+    background: #3a3a3a;
+    color: #ffffff;
+}
+
+/* Таблицы */
+.cart-table th {
+    background: var(--navbar-bg);
+    color: var(--text-primary);
+}
+
+.cart-table td {
+    border-top-color: var(--border-color);
+}
+
+/* Кнопки */
+.btn-primary, .btn-view {
+    background: #1a1a1a;
+    color: white;
+}
+
+.btn-primary:hover, .btn-view:hover {
+    background: #333333;
+    color: white;
+}
+
+.btn-danger {
+    background: #dc3545;
+}
+
+.btn-success {
+    background: #28a745;
+}
+
+/* Формы и инпуты */
+input, textarea, select, .form-control, .form-select {
+    background-color: var(--input-bg);
+    border-color: var(--input-border);
+    color: var(--text-primary);
+}
+
+input::placeholder, textarea::placeholder {
+    color: var(--text-secondary);
+}
+
+/* Футер */
+footer {
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+}
+
+footer a, footer h2, footer h3 {
+    color: var(--footer-text);
+}
+
+/* Секция рекомендаций */
+.recommendations-title {
+    color: var(--text-primary);
+    background: var(--card-bg);
+}
+
+.no-recommendations {
+    color: var(--text-secondary);
+    background: var(--card-bg);
+}
+
+/* Характеристики товара */
+.characteristics-title {
+    color: var(--text-primary);
+    border-bottom-color: var(--border-color);
+}
+
+.characteristic-name {
+    color: var(--text-secondary);
+}
+
+.characteristic-value {
+    color: var(--text-primary);
+}
+
+.group-title {
+    color: var(--text-primary);
+}
+
+/* Модальные окна */
+.modal-content {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+}
+
+.modal-header, .modal-footer {
+    border-color: var(--border-color);
+}
+
+.btn-close {
+    filter: invert(1);
+}
+
+/* Админ-панель */
+.sidebar {
+    background-color: var(--sidebar-bg) !important;
+}
+
+.sidebar a {
+    color: var(--sidebar-text) !important;
+}
+
+.stats-card {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+}
+
+/* Чат-бот */
+.chatbot-container {
+    background-color: rgba(30, 30, 30, 0.95);
+    border-color: var(--border-color);
+}
+
+.chatbot-title {
+    color: var(--text-primary);
+}
+
+.bot-message {
+    background-color: #2a2a2a;
+    color: #ffffff;
+}
+
+.user-message {
+    background-color: #0a0a0a;
+    color: #ffffff;
+}
+
+.chatbot-input input {
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    border-color: var(--input-border);
+}
+
+.suggestion {
+    background-color: #2a2a2a;
+    color: #ffffff;
+    border-color: #444;
+}
+
+.suggestion:hover {
+    background-color: #3a3a3a;
+}
+
+/* Страница идей */
+.ideas-grid-section {
+    background-color: var(--bg-primary);
+}
+
+.ideas-item {
+    background-color: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+.filter-btn {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.filter-btn.active {
+    background-color: #000;
+    color: #fff;
+}
+
+.load-more-btn {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+/* Секции на главной */
+.modern-minimalist, .intro-section, .collection-grid-section {
+    background-color: var(--bg-primary);
+}
+
+.text-box {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+}
+
+.text-box h2, .text-box p {
+    color: var(--text-primary);
+}
+
+.collection-text-section {
+    background-color: #000;
+}
+
+.collection-text-section h2,
+.collection-text-section p {
+    color: #fff;
+}
+
+/* Статистика */
+.stats h2 {
+    color: var(--text-primary);
+}
+
+.stats p {
+    color: var(--text-secondary);
+}
+
+/* Hero секция */
+.hero {
+    background: url('/images/fon.jpg') no-repeat center center/cover;
+}
+
+.hero-content h1 {
+    color: white;
+}
+
+.hero-box {
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+}
+
+/* Кнопка переключения темы */
+.theme-toggle {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+    background-color: var(--border-color);
+}

@@ -1,0 +1,348 @@
+/* Секция с фильтрами, карточками и кнопкой "Загрузить ещё" */
+.filters-section {
+    padding: 40px 15px 20px; /* Увеличиваем верхний отступ (от хедера), уменьшаем нижний (к карточкам) */
+}
+
+.custom-container {
+    max-width: 1400px; /* Увеличиваем максимальную ширину контейнера для больших карточек */
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 10px; /* Уменьшаем отступ снизу для приближения к карточкам */
+    margin-top: 2px; /* Добавляем отступ сверху на 2 пикселя */
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease; /* Плавность для анимаций */
+    white-space: nowrap;
+}
+
+.filter-btn:hover {
+    background-color: #f0f0f0;
+}
+
+.filter-btn.active {
+    background-color: #000;
+    color: #fff;
+    border-color: #000;
+}
+
+/* Секция с фотографиями и маркерами */
+.ideas-grid-section {
+    margin-top: 0; /* Убираем верхний отступ */
+    background-color: #e0e1dd;
+    padding: 20px 0 40px; /* Уменьшаем верхний отступ (ближе к кнопкам), увеличиваем нижний (от футера) */
+}
+
+.ideas-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px; /* Равномерные промежутки между карточками */
+    max-width: 1400px; /* Увеличиваем максимальную ширину сетки для больших карточек */
+    margin: 0 auto;
+    padding: 0 15px; /* Добавили отступы, чтобы сетка не прижималась к краям */
+    box-sizing: border-box;
+    justify-content: center; /* Центрируем карточки, если их меньше трех в ряду */
+}
+
+/* Карточки */
+.ideas-item {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    width: 400px; /* Увеличиваем фиксированную ширину карточки */
+    height: 400px; /* Увеличиваем фиксированную высоту карточки */
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    flex: 0 0 400px; /* Фиксированная ширина с учетом flexbox */
+    transition: transform 0.3s ease; /* Плавность для анимаций */
+}
+
+/* Увеличенные карточки */
+.ideas-item.large {
+    width: 820px; /* Увеличиваем фиксированную ширину для увеличенных карточек (400 * 2 + gap 20) */
+    height: 400px; /* Увеличиваем фиксированную высоту */
+    flex: 0 0 820px; /* Фиксированная ширина с учетом flexbox */
+}
+
+/* Изображения */
+.ideas-item img {
+    width: 100%; /* Изображение занимает всю ширину карточки */
+    height: 100%; /* Изображение занимает всю высоту карточки */
+    border-radius: 15px;
+    object-fit: cover; /* Изображение обрезается, чтобы заполнить контейнер */
+    display: block;
+}
+
+/* Текст поверх изображения */
+.ideas-title {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    font-size: 18px; /* Можно увеличить шрифт, если карточки стали больше */
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); /* Тень для читаемости текста */
+    transition: transform 0.3s ease; /* Плавность для анимаций */
+}
+
+/* Стили для маркеров */
+.markers {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+}
+
+.ideas-item:hover .markers {
+    display: block;
+}
+
+.marker {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: linear-gradient(135deg, #2d2d2d, #1a1a1a);
+    border-radius: 50%;
+    border: 2px solid #000000;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease; /* Плавность для анимаций */
+}
+
+.marker:hover {
+    transform: scale(1.2);
+    background: linear-gradient(135deg, #000000, #1a1a1a);
+    border-color: #ffffff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.marker::before {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #353535b7;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.marker:hover::before {
+    background: #cccccc;
+}
+
+.marker:hover::after {
+    content: attr(data-product) " - " attr(data-price);
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #2d2d2d, #1a1a1a);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #ffffff;
+    white-space: nowrap;
+    z-index: 3;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    border: 1px solid #3d3d3d;
+    animation: fadeIn 0.2s ease-in;
+}
+
+.marker:hover::before {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-top: 5px solid #2d2d2d;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    z-index: 3;
+}
+
+/* Анимация появления подсказки */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* Кнопка "Загрузить ещё" */
+.load-more-section {
+    text-align: center;
+    margin-top: 20px; /* Уменьшаем отступ сверху */
+    margin-bottom: 0;
+}
+
+.load-more-btn {
+    margin-bottom: 20px !important; /* Оставляем нижний отступ для футера */
+    padding: 10px 30px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease; /* Плавность для анимаций */
+}
+
+.load-more-btn:hover {
+    background-color: #f0f0f0;
+}
+
+/* Адаптивность */
+@media (max-width: 1240px) {
+    .ideas-grid {
+        justify-content: center; /* Центрируем карточки */
+    }
+
+    .ideas-item.large {
+        width: 400px; /* Убираем увеличенные карточки */
+        flex: 0 0 400px; /* Фиксированная ширина с учетом flexbox */
+    }
+}
+
+@media (max-width: 920px) {
+    .ideas-item {
+        width: 350px; /* Уменьшаем размер карточек */
+        height: 350px;
+        flex: 0 0 350px; /* Фиксированная ширина с учетом flexbox */
+    }
+
+    .ideas-item.large {
+        width: 350px; /* Убираем увеличенные карточки */
+        flex: 0 0 350px; /* Фиксированная ширина с учетом flexbox */
+    }
+}
+
+@media (max-width: 576px) {
+    .ideas-grid {
+        justify-content: center; /* Центрируем карточки */
+    }
+
+    .ideas-item {
+        width: 100%; /* Карточки занимают всю ширину контейнера */
+        max-width: 400px; /* Ограничиваем максимальную ширину */
+        height: 400px; /* Фиксированная высота для телефонов */
+        flex: 0 0 100%; /* Фиксированная ширина с учетом flexbox */
+    }
+
+    .ideas-item.large {
+        width: 100%; /* Убираем увеличенные карточки */
+        max-width: 400px; /* Ограничиваем максимальную ширину */
+        flex: 0 0 100%; /* Фиксированная ширина с учетом flexbox */
+    }
+
+    .filter-buttons {
+        justify-content: flex-start; /* Выравнивание фильтров влево на маленьких экранах */
+    }
+
+    .ideas-title {
+        font-size: 16px; /* Уменьшаем текст на карточках */
+    }
+}
+
+/* ========== АДАПТИВ ДЛЯ ИДЕЙ ========== */
+
+@media (max-width: 1024px) {
+    .filter-btn {
+        padding: 1.5vw 3vw;
+        font-size: 1.8vw;
+    }
+    
+    .ideas-item {
+        width: 30vw;
+        height: 30vw;
+        flex: 0 0 30vw;
+    }
+}
+
+@media (max-width: 767px) {
+    .filters-section {
+        padding: 6vw 3vw;
+    }
+    
+    .filter-buttons {
+        gap: 2vw;
+        margin-bottom: 4vw;
+    }
+    
+    .filter-btn {
+        padding: 2vw 4vw;
+        font-size: 3.5vw;
+        border-radius: 6vw;
+    }
+    
+    .ideas-grid-section {
+        padding: 4vw 0 8vw;
+    }
+    
+    .ideas-grid {
+        gap: 4vw;
+        padding: 0 3vw;
+    }
+    
+    .ideas-item {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        aspect-ratio: 1/1;
+        flex: 0 0 100%;
+        border-radius: 4vw;
+    }
+    
+    .ideas-item img {
+        border-radius: 4vw;
+    }
+    
+    .marker {
+        width: 4vw;
+        height: 4vw;
+    }
+    
+    .marker::before {
+        width: 1.5vw;
+        height: 1.5vw;
+    }
+    
+    .marker:hover::after {
+        font-size: 3vw;
+        padding: 1.5vw 3vw;
+        white-space: normal;
+        min-width: 30vw;
+        text-align: center;
+    }
+    
+    .load-more-btn {
+        padding: 3vw 8vw;
+        font-size: 4vw;
+        border-radius: 8vw;
+        margin-bottom: 5vw !important;
+    }
+}

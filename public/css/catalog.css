@@ -1,0 +1,520 @@
+/* Общий контейнер */
+.catalog-wrapper {
+    background-color: #f5f5f5;
+    border-radius: 20px;
+    padding: 30px;
+    margin: 30px auto;
+    max-width: 1400px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Контейнер каталога */
+.catalog-container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* Боковая панель с категориями */
+.category-sidebar {
+    width: 280px;
+    background: linear-gradient(145deg, #1a1a1a, #2c2c2c);
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    position: sticky;
+    top: 20px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    flex-shrink: 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Стилизация скроллбара */
+.category-sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.category-sidebar::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 3px;
+}
+
+.category-sidebar::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}
+
+/* Заголовок категорий */
+.category-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+/* Список категорий */
+.category-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.category-item {
+    margin-bottom: 10px;
+}
+
+.category-link {
+    display: block;
+    color: #e0e0e0;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: background 0.3s, color 0.3s, transform 0.2s;
+}
+
+.category-link:hover {
+    background: #3a3a3a;
+    color: #ffffff;
+    transform: translateX(5px);
+}
+
+.category-link.active {
+    background: #28a745;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Подкатегории */
+.subcategory-list {
+    list-style: none;
+    padding-left: 20px;
+    margin-top: 5px;
+}
+
+.subcategory-item {
+    margin-bottom: 5px;
+}
+
+.subcategory-link {
+    display: block;
+    color: #c0c0c0;
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding: 8px 15px;
+    border-radius: 8px;
+    transition: background 0.3s, color 0.3s, transform 0.2s;
+}
+
+.subcategory-link:hover {
+    background: #3a3a3a;
+    color: #ffffff;
+    transform: translateX(5px);
+}
+
+.subcategory-link.active {
+    background: #28a745;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+/* Основной контент */
+.catalog-content {
+    flex-grow: 1;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Заголовок рекомендаций */
+.recommendations-title {
+    text-align: center;
+    color: #000000;
+    font-size: 1.75rem;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 12px 30px;
+    width: fit-content;
+    margin: 0 auto 30px auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.079);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+}
+
+/* Секция рекомендаций */
+.recommendations-section {
+    margin-bottom: 40px;
+}
+
+/* Сетка товаров */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+/* Карточка товара */
+.product-card {
+    background: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 380px;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Изображение товара */
+.product-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 15px 15px 0 0;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.02);
+}
+
+/* Информация о товаре */
+.product-info {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Название товара */
+.product-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Цена товара */
+.product-price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #414141;
+    margin-bottom: 15px;
+}
+
+/* Кнопка "Подробнее" */
+.btn-view {
+    background: linear-gradient(145deg, #1a1a1a, #2c2c2c);
+    color: #ffffff !important; /* Явно задаём белый цвет текста */
+    border: none;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s, color 0.3s; /* Добавляем transition для color */
+}
+
+.btn-view:hover {
+    background: linear-gradient(145deg, #2c2c2c, #3a3a3a);
+    transform: translateY(-2px);
+    color: #ffffff !important; /* Убеждаемся, что цвет остаётся белым при наведении */
+}
+
+.btn-view:active {
+    background: linear-gradient(145deg, #3a3a3a, #4a4a4a); /* Небольшая смена при нажатии */
+    transform: translateY(0); /* Возвращаем на место при нажатии */
+    color: #ffffff !important; /* Явно задаём белый цвет при нажатии */
+}
+
+/* Сообщение об отсутствии рекомендаций */
+.no-recommendations {
+    text-align: center;
+    color: #666;
+    font-size: 1.1rem;
+    font-style: italic;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+/* =========================
+   RESPONSIVE CATALOG
+========================= */
+
+/* планшеты */
+@media (max-width: 1200px) {
+    .catalog-wrapper {
+        padding: 25px;
+        margin: 25px auto;
+    }
+
+    .catalog-container {
+        gap: 20px;
+    }
+
+    .category-sidebar {
+        width: 250px;
+        padding: 20px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .product-card {
+        height: 360px;
+    }
+}
+
+/* планшеты / горизонтальные */
+@media (max-width: 992px) {
+    .catalog-container {
+        flex-direction: column;
+    }
+
+    .category-sidebar {
+        width: 100%;
+        position: relative;
+        top: 0;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .category-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .category-item {
+        margin-bottom: 0;
+    }
+
+    .category-link {
+        font-size: 0.95rem;
+        padding: 8px 12px;
+    }
+
+    .subcategory-list {
+        padding-left: 10px;
+    }
+
+    .catalog-content {
+        padding: 18px;
+    }
+
+    .recommendations-title {
+        font-size: 1.5rem;
+        padding: 10px 20px;
+    }
+}
+
+/* большие телефоны */
+@media (max-width: 768px) {
+    .catalog-wrapper {
+        padding: 18px;
+        margin: 15px auto;
+        border-radius: 15px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 15px;
+    }
+
+    .product-card {
+        height: auto;
+    }
+
+    .product-image {
+        height: 160px;
+    }
+
+    .product-name {
+        font-size: 1rem;
+    }
+
+    .product-price {
+        font-size: 1.05rem;
+    }
+
+    .btn-view {
+        font-size: 0.9rem;
+        padding: 9px 16px;
+    }
+}
+
+/* телефоны */
+@media (max-width: 576px) {
+    .catalog-wrapper {
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .catalog-content {
+        padding: 12px;
+    }
+
+    .recommendations-title {
+        font-size: 1.2rem;
+        letter-spacing: 0.8px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+    }
+
+    .product-image {
+        height: 140px;
+    }
+
+    .product-info {
+        padding: 10px;
+    }
+
+    .product-name {
+        font-size: 0.95rem;
+    }
+
+    .product-price {
+        font-size: 1rem;
+    }
+
+    .btn-view {
+        font-size: 0.85rem;
+        padding: 8px 12px;
+    }
+
+    /* категории превращаем в “чипсы” */
+    .category-list {
+        gap: 6px;
+    }
+
+    .category-link {
+        font-size: 0.85rem;
+        padding: 6px 10px;
+    }
+
+    .subcategory-link {
+        font-size: 0.85rem;
+        padding: 6px 10px;
+    }
+}
+
+/* маленькие телефоны */
+@media (max-width: 420px) {
+    .product-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .product-image {
+        height: 120px;
+    }
+
+    .product-name {
+        font-size: 0.85rem;
+    }
+
+    .product-price {
+        font-size: 0.95rem;
+    }
+
+    .btn-view {
+        font-size: 0.8rem;
+        padding: 7px 10px;
+    }
+
+    .catalog-wrapper {
+        padding: 10px;
+    }
+}
+/* =========================
+   CATEGORY BUTTON (IN FLOW)
+========================= */
+
+.category-toggle {
+    display: none;
+
+    width: 100%;
+    margin: 15px 0 20px 0;
+
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+
+    padding: 12px 14px;
+    border-radius: 12px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    cursor: pointer;
+}
+
+/* overlay */
+.category-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1500;
+}
+@media (max-width: 992px) {
+
+    .category-toggle {
+        display: block;
+    }
+
+    .category-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 300px;
+
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+
+        z-index: 1600;
+        border-radius: 0;
+    }
+
+    .catalog-wrapper.sidebar-open .category-sidebar {
+        transform: translateX(0);
+    }
+
+    .catalog-wrapper.sidebar-open .category-overlay {
+        display: block;
+    }
+
+    body.sidebar-open {
+        overflow: hidden;
+    }
+}

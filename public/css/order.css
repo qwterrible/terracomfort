@@ -1,0 +1,231 @@
+
+    /* Общие стили */
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f4f7fa;
+        margin: 0;
+        padding: 0;
+    }
+
+    .order-container {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .order-title {
+        text-align: center;
+        font-size: 2.5rem;
+        color: #333;
+        margin-bottom: 30px;
+        opacity: 0;
+        transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    /* Пустой заказ */
+    .empty-order {
+        text-align: center;
+        background: #fff;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        animation: fadeIn 0.8s forwards;
+    }
+
+    .empty-order i {
+        font-size: 3.5rem;
+        color: #313131;
+        margin-bottom: 20px;
+        display: block;
+    }
+
+    .empty-order p {
+        font-size: 1.4rem;
+        color: #666;
+        margin-bottom: 20px;
+    }
+
+    /* Список товаров */
+    .order-items {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        padding: 15px;
+        margin-bottom: 30px;
+    }
+
+    .order-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 15px;
+        border-bottom: 1px solid #eee;
+        opacity: 0;
+        transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .order-item:last-child {
+        border-bottom: none;
+    }
+
+    .item-name {
+        font-size: 1.1rem;
+        color: #333;
+    }
+
+    .item-price {
+        font-size: 1.1rem;
+        color: #3f3f3f;
+        font-weight: 600;
+    }
+
+    /* Подвал с кнопкой */
+    .order-footer {
+        text-align: center;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 12px 25px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        border: none;
+    }
+
+    .btn-primary {
+        background: #000000;
+        color: #fff;
+    }
+
+    .btn-primary:hover {
+        background: #3a3a3a;
+        transform: translateY(-3px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-success {
+        background: #4d4d4d;
+        color: #fff;
+    }
+
+    .btn-success:hover {
+        background: #686868;
+        transform: translateY(-3px);
+        box-shadow: 0 4px 12px rgba(39, 39, 39, 0.3);
+    }
+
+    .btn-success:active,
+    .btn-success:focus {
+        opacity: 0.6;
+        transform: scale(0.95);
+    }
+
+    /* Анимации */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    /* Адаптивность */
+    @media (max-width: 768px) {
+        .order-container {
+            padding: 10px;
+        }
+
+        .order-title {
+            font-size: 2rem;
+        }
+
+        .order-item {
+            flex-direction: column;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .item-price {
+            margin-top: 5px;
+        }
+
+        .btn {
+            font-size: 1rem;
+            padding: 10px 20px;
+            width: 100%;
+        }
+    }
+
+    /* ========== АДАПТИВ ДЛЯ ЗАКАЗА ========== */
+
+@media (max-width: 1024px) {
+    .order-container {
+        max-width: 80vw;
+    }
+    
+    .order-title {
+        font-size: 3vw;
+    }
+    
+    .item-name,
+    .item-price {
+        font-size: 1.5vw;
+    }
+}
+
+@media (max-width: 767px) {
+    .order-container {
+        max-width: 95vw;
+        margin: 5vw auto;
+        padding: 3vw;
+    }
+    
+    .order-title {
+        font-size: 5vw;
+        margin-bottom: 5vw;
+    }
+    
+    .order-items {
+        padding: 4vw;
+        border-radius: 3vw;
+        margin-bottom: 5vw;
+    }
+    
+    .order-item {
+        padding: 3vw;
+        margin-bottom: 2vw;
+    }
+    
+    .item-name {
+        font-size: 4vw;
+        margin-bottom: 1vw;
+    }
+    
+    .item-price {
+        font-size: 4vw;
+    }
+    
+    .btn {
+        font-size: 4vw;
+        padding: 2.5vw 4vw;
+        border-radius: 5vw;
+    }
+    
+    .empty-order {
+        padding: 8vw;
+        border-radius: 4vw;
+    }
+    
+    .empty-order i {
+        font-size: 8vw;
+    }
+    
+    .empty-order p {
+        font-size: 4vw;
+    }
+}

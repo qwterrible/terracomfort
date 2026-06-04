@@ -1,0 +1,288 @@
+/* Секция с чат-ботом */
+.chatbot-wrapper {
+    position: fixed;
+    bottom: 20px;
+    right: 4px; /* Отодвигаем иконку на 4 пикселя влево от края */
+    z-index: 10000; /* Высокий z-index, чтобы быть над футером */
+}
+
+.chatbot-container {
+    width: 350px;
+    background-color: rgba(255, 255, 255, 0.8); /* Полупрозрачный белый фон */
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    position: absolute;
+    bottom: 0;
+    right: -350px; /* Изначально скрыт за правым краем (ширина контейнера) */
+    transition: right 0.3s ease-in-out; /* Плавная анимация сдвига вправо (влево относительно исходной позиции) */
+    border: 1px solid #ccc;
+}
+
+.chatbot-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.chatbot-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+}
+
+.chatbot-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #333;
+}
+
+.chatbot-messages {
+    max-height: 400px; /* Увеличенная высота для больше сообщений */
+    overflow-y: auto;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.9); /* Чуть более прозрачный фон для сообщений */
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+.message {
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 80%;
+}
+
+.bot-message {
+    background-color: rgba(211, 212, 209, 0.8); /* Полупрозрачный фон для сообщений бота */
+    margin-right: auto;
+}
+
+.user-message {
+    background-color: rgba(45, 45, 45, 0.9); /* Полупрозрачный тёмный фон для сообщений пользователя */
+    color: #fff;
+    margin-left: auto;
+    text-align: right;
+}
+
+.chatbot-suggestions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Две кнопки в ряду */
+    grid-gap: 8px; /* Уменьшенный отступ между кнопками */
+    margin-bottom: 15px;
+}
+
+.suggestion {
+    padding: 6px 10px; /* Уменьшенный padding для кнопок */
+    background-color: rgba(255, 255, 255, 0.9); /* Полупрозрачный белый фон для подсказок */
+    border: 1px solid #ccc;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 12px; /* Уменьшенный размер текста */
+    text-align: center;
+    transition: background-color 0.3s;
+}
+
+.suggestion:hover {
+    background-color: rgba(240, 240, 240, 0.9); /* Полупрозрачный серый при наведении */
+}
+
+.suggestion.special {
+    background-color: rgba(255, 255, 255, 0.8); /* Чёрный фон для специальных кнопок */
+    color: #000000;
+}
+
+.suggestion.special:hover {
+    background-color: rgba(240, 240, 240, 0.9); /* Чуть светлее при наведении */
+}
+
+.chatbot-input {
+    display: flex;
+    gap: 10px;
+}
+
+#chatbotInput {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 14px;
+    background-color: rgba(255, 255, 255, 0.9); /* Полупрозрачный фон для поля ввода */
+}
+
+#chatbotSend {
+    padding: 10px 20px;
+    background-color: #000; /* Чёрная кнопка */
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+#chatbotSend:hover {
+    background-color: #333; /* Чуть светлее при наведении */
+}
+
+.chatbot-toggle {
+    width: 60px;
+    height: 60px;
+    background-color: #000; /* Чёрная иконка */
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 24px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s;
+    z-index: 10001; /* Чуть выше контейнера, чтобы иконка всегда видна */
+}
+
+.chatbot-toggle:hover {
+    transform: scale(1.1);
+}
+
+.chatbot-toggle i {
+    margin: 0;
+}
+
+/* Показываем контейнер при открытии */
+.chatbot-wrapper.active .chatbot-container {
+    right: 70px; /* Выдвигается влево до позиции рядом с иконкой */
+}
+
+/* =========================
+   RESPONSIVE CHATBOT
+========================= */
+
+/* планшеты */
+@media (max-width: 768px) {
+    .chatbot-container {
+        width: 320px;
+        right: -320px;
+        padding: 16px;
+    }
+
+    .chatbot-wrapper.active .chatbot-container {
+        right: 70px;
+    }
+
+    .chatbot-messages {
+        max-height: 320px;
+        padding: 8px;
+    }
+
+    .chatbot-title {
+        font-size: 18px;
+    }
+
+    .message {
+        font-size: 13px;
+        padding: 8px;
+    }
+
+    .chatbot-suggestions {
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+    }
+
+    .suggestion {
+        font-size: 11px;
+        padding: 6px 8px;
+    }
+
+    #chatbotInput {
+        font-size: 13px;
+        padding: 8px;
+    }
+
+    #chatbotSend {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+
+    .chatbot-toggle {
+        width: 54px;
+        height: 54px;
+        font-size: 22px;
+    }
+}
+
+/* большие телефоны */
+@media (max-width: 576px) {
+    .chatbot-container {
+        width: calc(100vw - 20px);
+        right: calc(-100vw + 20px);
+        bottom: 80px;
+        border-radius: 14px;
+    }
+
+    .chatbot-wrapper.active .chatbot-container {
+        right: 10px;
+    }
+
+    .chatbot-messages {
+        max-height: 280px;
+    }
+
+    .chatbot-suggestions {
+        grid-template-columns: 1fr;
+    }
+
+    .chatbot-input {
+        flex-direction: column;
+    }
+
+    #chatbotSend {
+        width: 100%;
+    }
+}
+
+/* маленькие телефоны */
+@media (max-width: 420px) {
+    .chatbot-container {
+        padding: 12px;
+    }
+
+    .chatbot-title {
+        font-size: 16px;
+    }
+
+    .chatbot-toggle {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+    .message {
+        font-size: 12px;
+    }
+
+    .suggestion {
+        font-size: 10px;
+    }
+
+    .chatbot-messages {
+        max-height: 240px;
+    }
+}
+
+/* защита от перекрытия нижними системными панелями (iOS) */
+@supports (padding: env(safe-area-inset-bottom)) {
+    .chatbot-wrapper {
+        bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+
+    .chatbot-container {
+        bottom: calc(0px + env(safe-area-inset-bottom));
+    }
+}
